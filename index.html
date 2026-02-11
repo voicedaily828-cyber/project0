@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Editor Webapp</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel controls">
+        <h1>Image Editor Tools</h1>
+        <p class="subtitle">Upload an image, adjust settings, and export your result.</p>
+
+        <label class="field">
+          <span>Upload image</span>
+          <input id="imageInput" type="file" accept="image/*" />
+        </label>
+
+        <div class="field-grid">
+          <label class="field">
+            <span>Brightness</span>
+            <input id="brightness" type="range" min="0" max="200" value="100" />
+          </label>
+
+          <label class="field">
+            <span>Contrast</span>
+            <input id="contrast" type="range" min="0" max="200" value="100" />
+          </label>
+
+          <label class="field">
+            <span>Saturation</span>
+            <input id="saturation" type="range" min="0" max="200" value="100" />
+          </label>
+
+          <label class="field">
+            <span>Blur</span>
+            <input id="blur" type="range" min="0" max="20" value="0" />
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="rotateLeft">Rotate ⟲</button>
+          <button id="rotateRight">Rotate ⟳</button>
+          <button id="flipHorizontal">Flip ↔</button>
+          <button id="flipVertical">Flip ↕</button>
+        </div>
+
+        <div class="actions">
+          <button id="reset" class="secondary">Reset</button>
+          <button id="download" class="primary">Download</button>
+        </div>
+      </section>
+
+      <section class="panel preview">
+        <canvas id="editorCanvas" width="900" height="600" aria-label="Image preview canvas"></canvas>
+        <p id="hint">Select an image to get started.</p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
